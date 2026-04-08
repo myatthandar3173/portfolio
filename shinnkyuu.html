@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>portfolio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/the-new-css-reset/css/reset.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <h1 id="header" class="header__title"><a href="./index.html">Hello</a></h1>
+            <p class="header__text">I’m a Frontend Developer in Training.</p>
+            <nav class="gnav">
+                <ul class="gnav__list">
+                    <li class="gnav__item"><a href="./index.html">HOME</a></li>
+                    <li class="gnav__item"><a href="./posts.html">POSTS</a></li>
+                    <li class="gnav__item"><a href="./profile.html">PROFILE</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="main">
+        <div class="main__inner">
+            <div class="mainvisual">
+                <div class="mainvisual__inner">
+                    <section class="project">
+                        <h2 class="project__title">ミャンマー料理店 Webサイト制作</h2>
+                        <div class="project__text">
+                            <p>2026年1月15日に開催された進級制作展にて、本作品を出展しました。
+                                実在するミャンマー料理店「Myanmar Foodies House」をテーマに、日本人ユーザーに向けて分かりやすく魅力を伝えるWebサイトを制作しています。
+                                ミャンマー料理に馴染みのない方でも安心して利用できるよう、やさしい言葉表現と見やすいレイアウトを意識し、スパイスの香りや家庭料理の温かさが伝わるデザインを目指しました。
+                            </p>
+                        </div>
+                        <img src="./images/shinnkyuu1.png" alt="shinnkyuu">
+                        <h3 class="project__subtitle">作品概要</h3>
+                        <p class="portfolio__text">
+                            ミャンマー料理は日本ではまだ馴染みが薄く、「どんな味なのか分からない」という不安から
+                            来店のハードルが高いと感じました。
+                            そこで本作品では、料理の魅力やお店の雰囲気を分かりやすく伝え、
+                            「行ってみたい」と思ってもらえることを目的としました。
+                        </p>
+                        <h3 class="project__subtitle">工夫したポイント</h3>
+                        <ul class="project__sublist">
+                            <li>日本人にも分かりやすいシンプルなナビゲーション設計</li>
+                            <li>メニューをカテゴリごとに整理し、見やすく構成</li>
+                            <li>写真＋短い文章で直感的に伝わるデザイン</li>
+                            <li>ワインレッドを基調に温かみと本場感を表現</li>
+                            <li>スマートフォン対応のレスポンシブデザイン</li>
+                        </ul>
+                        <img src="./images/shinnkyuu2.png" alt="shinnkyuu">
+                        <h3 class="project__subtitle">使用技術・ツール</h3>
+                        <ul class="project__sublist">
+                            <li>HTML+CSS</li>
+                            <li>Javer Script</li>
+                            <li>Adobe Illustrator</li>
+                            <li>Figma</li>
+                            <li>Visual Studio Code</li>
+                            <li>ChatGPT</li>
+                        </ul>
+                        <h3 class="project__subtitle">コーディングについて</h3>
+                        <p class="project__subtext">コーディングではHTML・CSS・JavaScriptを用いて実装し、
+                            セマンティックな構造や適切な余白設計を意識することで、
+                            読みやすさと使いやすさを両立しました。
+                            また、ハンバーガーメニューなどの動きも実装し、
+                            ユーザーが直感的に操作できるよう工夫しています。</p>
+                        <img class="project__img" src="./images/shinnkyuu3.png" alt="coding">
+                        <h3 class="project__subtitle">課題・改善</h3>
+                        <p class="project__subtext">
+                            現在は基本的な構成のため、今後はアニメーションや予約機能の追加、
+                            UIの改善を行い、より使いやすいサイトにしていきたいと考えています。
+                        </p>
+                        <a class="project__link" href="https://myatthandar3173.tonkotsu.jp/shinnkyuu/" target="_blank">
+                            サイトを見る →
+                        </a>
+                        <h3 class="project__subtitle">まとめ</h3>
+                        <p class="project__subtext">
+                            本制作を通して、「誰に何を伝えるか」を考えることの重要性に加え、
+                            デザインとコーディングの両面からユーザー体験を設計する大切さを学びました。
+                            今後もユーザー視点を大切にしたWebサイト制作に取り組んでいきたいと考えています。
+                        </p>
+                    </section>
+                    <section class="comment">
+                        <h2 class="comment__title">Comment</h2>
+                        <p class="comment__text">
+                            お気軽にコメントしてください！<br>
+                            Feel free to leave a comment!
+                        </p>
+                        <form class="comment__form">
+                            <div class="form__group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" placeholder="Your name">
+                            </div>
+                            <div class="form__group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" placeholder="Your email">
+                            </div>
+                            <div class="form__group">
+                                <label for="message">Comment</label>
+                                <textarea id="message" rows="5" placeholder="Your comment"></textarea>
+                            </div>
+                            <button type="submit" class="comment__btn">Send</button>
+                        </form>
+                    </section>
+                    <div class="profile__sns">
+                        <ul>
+                            <li><a href="https://www.instagram.com/myatthandar_31?igsh=MTdwY2k3eWs0ODd6NQ=="><img
+                                        class="profile__img" src="./images/instagram.png" alt="instagram"></a>
+                            </li>
+                            <li><a href="https://github.com/myatthandar3173"><img class="profile__img"
+                                        src="./images/github.png" alt="github"></a></li>
+                        </ul>
+                    </div>
+
+                    <ul class="profile__up">
+                        <li><a href="#header"><img src="./images/arrow.png" alt="back-to-top"></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="footer__inner">
+            <small class="footer__copy">&copy;copyright2026 myatthandar</small>
+        </div>
+    </footer>
+</body>
+
+</html>

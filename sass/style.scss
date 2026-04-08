@@ -1,0 +1,551 @@
+@use "sass:math";
+
+// =================================================================
+//  Variables
+// =================================================================
+
+// --- Spacing ---
+$space-xs: 0.25rem; // 4px
+$space-s: 0.5rem; // 8px
+$space-m: 1rem; // 16px
+$space-l: 1.5rem; // 24px
+$space-xl: 2rem; // 32px
+$space-xxl: 2.5rem; // 40px
+$space-xxxl: 3rem; // 48px
+
+// --- Colors ---
+$color-text: #000;
+$color-base: #F2F2F2;
+$color-main: #888888;
+$color-accent: #000080;
+$color-bg: #fff;
+
+// --- Typography ---
+$font-size-base: 16;
+$font-family-gothic: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+$font-family-mincho: "Times New Roman", Times, "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+
+// --- Breakpoints ---
+$breakpoints: (
+    "phone": 480px,
+    "desktop": 640px
+);
+
+
+// =================================================================
+//  Functions
+// =================================================================
+
+// pxをremに変換する
+// @param {number} $px-value - px値
+// @return {string} - rem値
+@function rem($px-value) {
+    @return #{math.div($px-value, $font-size-base)}rem;
+}
+
+// XDのトラッキング値をemに変換する
+// @param {number} $xd-value - XDのトラッキング値
+// @return {string} - em値
+@function ls($xd-value) {
+    @return #{math.div($xd-value, 1000)}em;
+}
+
+
+// =================================================================
+//  Mixins
+// =================================================================
+
+// メディアクエリ (モバイルファースト)
+// @param {string} $breakpoint - $breakpointsのキー
+@mixin mq($breakpoint: desktop) {
+    @media (width >=map-get($breakpoints, $breakpoint)) {
+        @content;
+    }
+}
+
+// インナー幅の指定
+// @param {number} $mw - max-width
+// @param {number} $w  - width
+@mixin inner($mw: 1200px, $w: percentage(math.div(560, 640))) {
+    max-width: $mw;
+    width: $w;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@mixin title-main($t: "") {
+    margin-bottom: rem(60);
+    font-size: rem(32);
+    font-weight: bold;
+    line-height: math.div(54, 32);
+    text-align: center;
+
+}
+
+@mixin title-sub($t: "") {
+    margin-bottom: rem(60);
+    font-size: rem(24);
+    font-weight: bold;
+    line-height: math.div(54, 32);
+
+}
+
+//================================================================= //  Common
+// =================================================================
+body {
+    font-family: $font-family-gothic;
+    font-size: rem(16);
+    color: $color-text;
+    background-color: $color-bg;
+    line-height: math.div(24, 14);
+    letter-spacing: ls(50);
+}
+
+img {
+    vertical-align: bottom;
+    height: auto;
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: revert;
+    outline-offset: 2px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+
+    &__logo {
+        color: #fff;
+        font-size: 2.5rem;
+        letter-spacing: 5px;
+        white-space: nowrap;
+        overflow: hidden;
+        border-right: 3px solid #fff;
+        width: 0;
+        animation: typing 2s steps(5) forwards, blink 0.6s infinite;
+    }
+}
+
+
+// =================================================================
+//  Header
+// =================================================================
+.header {
+    padding-top: rem(100);
+
+    &__title {
+        font-size: rem(70);
+        font-weight: bold;
+        line-height: math.div(80, 70);
+        text-align: center;
+    }
+
+    &__text {
+        margin-bottom: rem(50);
+        font-size: rem(20);
+        line-height: math.div(32, 24);
+        text-align: center;
+    }
+
+    &__inner {
+        @include inner();
+    }
+}
+
+.gnav {
+    padding: 15px 0;
+    margin-top: rem(50);
+    border-top: 3px solid $color-main;
+    border-bottom: 3px solid $color-main;
+
+    &__list {
+        display: flex;
+        justify-content: space-evenly;
+        flex-wrap: wrap;
+    }
+
+    &__item {
+        font-weight: bold;
+        color: transparent;
+        background: linear-gradient(to right, $color-accent 50%, $color-text 50%) 100%;
+        background-clip: text;
+        background-size: 200% 100%;
+        transition: background-position 0.3s;
+    }
+
+    &__item:hover {
+        background-position: 0 100%;
+    }
+
+}
+
+// =================================================================
+//  Main
+// =================================================================
+.main {
+
+    &__inner {
+        @include inner();
+    }
+}
+
+//  ===========================mainvisual===============================//
+.mainvisual {
+    padding: rem(120) 0;
+}
+
+//  ===========================posts===============================//
+
+.posts {
+    padding-bottom: rem(120);
+
+    &__inner {
+        @include inner();
+    }
+
+    &__title {
+        @include title-main();
+        margin-bottom: rem(100);
+    }
+
+    img {
+        width: 500px;
+        height: 200px;
+        object-fit: cover;
+
+        @include mq(desktop) {
+            height: 300px;
+        }
+    }
+
+    &__list {
+        display: grid;
+        row-gap: 100px;
+
+        @include mq(desktop) {
+            grid-template-columns: 1fr 1fr;
+            column-gap: percentage(math.div(80, 800));
+        }
+    }
+}
+
+.post {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    row-gap: 0;
+
+    &__pic {
+        margin-bottom: 30px;
+    }
+
+    .btn {
+        margin-left: auto;
+
+        @include mq(desktop) {
+            width: 100%;
+        }
+    }
+
+    &__title {
+        margin-bottom: 20px;
+        font-size: rem(20);
+        font-weight: bold;
+        line-height: math.div(32, 20);
+    }
+}
+
+/* btn */
+.btn {
+    display: block;
+    width: 300px;
+    margin-top: 40px;
+    padding: 20px;
+    line-height: 1;
+    color: #fff;
+    text-align: center;
+    background-color: $color-main;
+
+    &:hover {
+        background-color: #555;
+    }
+}
+
+
+//  ===========================profile===============================//
+.profile {
+    padding: rem(120) 0 rem(50) 0;
+
+    &__title {
+        @include title-main();
+        margin-bottom: rem(100);
+    }
+
+    &__text {
+        margin-bottom: rem(60);
+        line-height: math.div(28, 18);
+    }
+
+    &__sns {
+
+        ul {
+            display: flex;
+            justify-content: center;
+            gap: rem(30);
+            margin-top: rem(30);
+        }
+    }
+
+    &__up {
+        position: fixed;
+        right: 4%;
+        bottom: 60px;
+        z-index: 999;
+        text-align: center;
+        width: 60px;
+        margin-bottom: rem(10);
+    }
+
+    .btn {
+        margin-left: auto;
+    }
+}
+
+.myat {
+    @include mq(desktop) {
+        display: flex;
+        align-items: center;
+        gap: rem(40);
+
+    }
+
+    img {
+        width: 450px;
+        height: 500px;
+        object-fit: cover;
+        align-items: center;
+        margin-bottom: rem(30);
+        border-radius: 25%;
+
+        @include mq(desktop) {
+            width: 350px;
+            height: 400px;
+        }
+    }
+
+    &__profile {
+        text-align: center;
+        font-size: rem(18);
+        font-weight: bold;
+        margin-bottom: rem(50);
+
+        @include mq(desktop) {
+            margin-bottom: rem(50)
+        }
+    }
+
+}
+
+.skill {
+    padding: rem(120) 0;
+
+    &__title {
+        @include title-main();
+    }
+
+    &__text {
+        margin-bottom: rem(30);
+    }
+
+    &__list {
+        row-gap: rem(60);
+
+        @include mq(desktop) {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            column-gap: rem(30);
+        }
+    }
+
+    &__item {
+        text-align: center;
+        border-bottom: $color-main 1px solid;
+        padding: rem(20) 0;
+    }
+}
+
+//  ===========================contact===============================//
+.contact {
+    padding: 60px 20px;
+    max-width: 600px;
+    margin: 0 auto;
+
+    &__title {
+        @include title-main();
+        margin-bottom: rem(30);
+    }
+
+    &__text {
+        text-align: center;
+        margin-bottom: rem(30);
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: rem(20);
+    }
+
+    &__btn {
+        width: 100px;
+        text-align: center;
+        padding: rem(12);
+        border: none;
+        background-color: $color-main;
+        color: $color-bg;
+        border-radius: rem(5);
+        cursor: pointer;
+
+        &:hover {
+            background-color: #555;
+        }
+    }
+}
+
+.form {
+    &__group {
+        display: flex;
+        flex-direction: column;
+
+        label {
+            margin: rem(10) 0;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            padding: rem(10);
+            border: 1px solid $color-main;
+            border-radius: rem(5);
+
+            &:focus {
+                outline: none;
+                border-color: $color-main;
+            }
+        }
+    }
+}
+
+// =================================================================
+//  Footer
+// =================================================================
+.footer {
+    background-color: $color-base;
+    padding: rem(50) 0;
+    text-align: center;
+
+    &__inner {
+        @include inner();
+    }
+
+    &__copy {
+        font-size: rem(12);
+        line-height: math.div(16, 12);
+    }
+}
+
+// =================================================================
+//  project
+// =================================================================
+.project {
+    &__title {
+        @include title-main();
+    }
+
+    &__text {
+        margin-bottom: rem(50);
+    }
+
+    &__subtitle {
+        @include title-sub();
+        margin-top: rem(50);
+    }
+
+    &__sublist {
+        margin-bottom: rem(50);
+        list-style: disc;
+        list-style-position: inside;
+        line-height: math.div(28, 18);
+    }
+
+    &__sublist li {
+        margin-bottom: rem(20);
+    }
+
+    &__link {
+        text-decoration: underline;
+        @include title-sub();
+        margin: rem(50) 0;
+    }
+
+    &__subtext {
+        margin-bottom: rem(50);
+        line-height: math.div(28, 18);
+    }
+
+    &__img {
+        @include mq(desktop) {
+            width: 800px;
+            height: 800px;
+            object-fit: cover;
+        }
+    }
+}
+
+// =================================================================comment================================================
+.comment {
+    padding: 60px 20px;
+    max-width: 600px;
+    margin: 0 auto;
+
+    &__title {
+        @include title-main();
+        margin-bottom: rem(30);
+    }
+
+    &__text {
+        text-align: center;
+        margin-bottom: rem(30);
+    }
+
+    &__btn {
+        width: 100px;
+        text-align: center;
+        margin: rem(10) 0;
+        padding: rem(12);
+        border: none;
+        background-color: $color-main;
+        color: $color-bg;
+        border-radius: rem(5);
+        cursor: pointer;
+
+        &:hover {
+            background-color: #555;
+        }
+    }
+}

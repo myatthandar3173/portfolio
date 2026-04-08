@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>portfolio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/the-new-css-reset/css/reset.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <h1 id="header" class="header__title"><a href="./index.html">Hello</a></h1>
+            <p class="header__text">I’m a Frontend Developer in Training.</p>
+            <nav class="gnav">
+                <ul class="gnav__list">
+                    <li class="gnav__item"><a href="./index.html">HOME</a></li>
+                    <li class="gnav__item"><a href="./posts.html">POSTS</a></li>
+                    <li class="gnav__item"><a href="./profile.html">PROFILE</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="main">
+        <div class="main__inner">
+            <div class="mainvisual">
+                <div class="mainvisual__inner">
+                    <section class="profile">
+                        <div class="profile__inner">
+                            <h2 class="profile__title">Profile</h2>
+                            <div class="myat">
+                                <img src="./images/profile.png" alt="profile">
+                                <div class="myat__info">
+                                    <dl class="myat__profile">
+                                        <dt class="myat__name">ミャッタンダー(Myat Thandar)</dt>
+                                        <dd class="myat__school">トライデントコンピュータ専門学校</dd>
+                                    </dl>
+                                    <div class="profile__text">
+                                        <p>Webデザイン学科でWeb制作を学んでいます。HTML・CSS・JavaScriptを中心に勉強し、フロントエンドエンジニアを目指しています。趣味は旅行で、新しい場所や文化に触れることが好きです。
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="profile__sns">
+                                <ul>
+                                    <li><a href="https://www.instagram.com/myatthandar_31?igsh=MTdwY2k3eWs0ODd6NQ=="><img
+                                                class="profile__img" src="./images/instagram.png" alt="instagram"></a>
+                                    </li>
+                                    <li><a href="https://github.com/myatthandar3173"><img class="profile__img"
+                                                src="./images/github.png" alt="github"></a></li>
+                                </ul>
+                            </div>
+                            <ul class="profile__up">
+                                <li><a href="#header"><img src="./images/arrow.png" alt="back-to-top"></a>
+                                </li>
+                            </ul>
+                        </div>
+                    </section>
+                    <section class="skill">
+                        <div class="skill__inner">
+                            <h2 class="skill__title">Technologies I’ve Used（使用技術）</h2>
+                            <div class="skill__text">
+                                <p>これまでの制作で使用した技術です。現在も学習を続けながら理解を深めています。</p>
+                            </div>
+                            <ul class="skill__list">
+                                <li class="skill__item">HTML+CSS</li>
+                                <li class="skill__item">Sass</li>
+                                <li class="skill__item">JavaScript</li>
+                                <li class="skill__item">GitHub</li>
+                                <li class="skill__item">Adobe Illustrator</li>
+                                <li class="skill__item">Adobe Photoshop</li>
+                                <li class="skill__item">Figma</li>
+
+                            </ul>
+                        </div>
+                    </section>
+                    <section class="contact">
+                        <h2 class="contact__title">Contact</h2>
+                        <p class="contact__text">
+                            お問い合わせはこちらからお願いします。<br>
+                            Please feel free to contact me.
+                        </p>
+                        <form class="contact__form">
+                            <div class="form__group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" placeholder="Your name">
+                            </div>
+                            <div class="form__group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" placeholder="Your email">
+                            </div>
+                            <div class="form__group">
+                                <label for="message">Message</label>
+                                <textarea id="message" rows="5" placeholder="Your message"></textarea>
+                            </div>
+                            <button type="submit" class="contact__btn">Send</button>
+                        </form>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="footer__inner">
+            <small class="footer__copy">&copy;copyright2026 myatthandar</small>
+        </div>
+    </footer>
+</body>
+
+</html>

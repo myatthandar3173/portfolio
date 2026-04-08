@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>portfolio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/the-new-css-reset/css/reset.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner">
+            <h1 id="header" class="header__title"><a href="./index.html">Hello</a></h1>
+            <p class="header__text">I’m a Frontend Developer in Training.</p>
+            <nav class="gnav">
+                <ul class="gnav__list">
+                    <li class="gnav__item"><a href="./index.html">HOME</a></li>
+                    <li class="gnav__item"><a href="./posts.html">POSTS</a></li>
+                    <li class="gnav__item"><a href="./profile.html">PROFILE</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="main">
+        <div class="main__inner">
+            <div class="mainvisual">
+                <div class="mainvisual__inner">
+                    <section class="project">
+                        <h2 class="project__title">学校で学んだことのBLOG</h2>
+                        <div class="project__text">
+                            <p>学習内容や日常について発信する個人ブログを制作しました。HTML・CSS・JavaScriptを用いて構築し、記事の投稿やレイアウト設計を行いました。視認性と可読性を意識し、シンプルで分かりやすいデザインになるよう工夫しています。
+                                また、継続的に記事を更新することで、自身の学習内容を整理・定着させるとともに、発信力の向上にもつなげています。ユーザーにとって読みやすく、内容が伝わりやすい構成を意識して制作しました。
+                            </p>
+                        </div>
+                        <img src="./images/blog1.png" alt="blog">
+                        <h3 class="project__subtitle">使用技術・ツール</h3>
+                        <ul class="project__sublist">
+                            <li>HTML+CSS</li>
+                            <li>Javer Script</li>
+                            <li>Adobe Illustrator</li>
+                            <li>Figma</li>
+                            <li>Visual Studio Code</li>
+                            <li>ChatGPT</li>
+                        </ul>
+                        <h3 class="project__subtitle">工夫したポイント</h3>
+                        <ul class="project__sublist">
+                            <li>読みやすさを意識したシンプルなデザイン</li>
+                            <li>スマートフォンでも見やすいレスポンシブ対応</li>
+                            <li>余白や文字サイズを調整し、可読性を向上</li>
+                        </ul>
+                        <img src="./images/blog2.png" alt="blog">
+
+                        <h3 class="project__subtitle">課題・改善</h3>
+                        <p class="project__subtext">✨現在はシンプルな構成のため、今後はデザインや機能を改善し、より使いやすいサイトにしていきたいと考えています。</p>
+                        <a class="project__link" href="https://myatthandar3173.tonkotsu.jp/blog/" target="_blank">
+                            サイトを見る →
+                        </a>
+                        <h3 class="project__subtitle">感想</h3>
+                        <p class="project__subtext">
+                            学習内容や日常を発信しており、自分の成長過程が分かる良いブログだと感じました。記事を通して継続的にアウトプットしている点が強みであり、学習への意欲や取り組み姿勢が伝わります。
+                            また、シンプルな構成で内容が理解しやすく、読みやすさも意識されていると感じました。
+                        </p>
+                    </section>
+                </div>
+                <section class="comment">
+                    <h2 class="comment__title">Comment</h2>
+                    <p class="comment__text">
+                        お気軽にコメントしてください！<br>
+                        Feel free to leave a comment!
+                    </p>
+                    <form class="comment__form">
+                        <div class="form__group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" placeholder="Your name">
+                        </div>
+                        <div class="form__group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="Your email">
+                        </div>
+                        <div class="form__group">
+                            <label for="message">Comment</label>
+                            <textarea id="message" rows="5" placeholder="Your comment"></textarea>
+                        </div>
+                        <button type="submit" class="comment__btn">Send</button>
+                    </form>
+                </section>
+                <div class="profile__sns">
+                    <ul>
+                        <li><a href="https://www.instagram.com/myatthandar_31?igsh=MTdwY2k3eWs0ODd6NQ=="><img
+                                    class="profile__img" src="./images/instagram.png" alt="instagram"></a>
+                        </li>
+                        <li><a href="https://github.com/myatthandar3173"><img class="profile__img"
+                                    src="./images/github.png" alt="github"></a></li>
+                    </ul>
+                    <ul class="profile__up">
+                        <li><a href="#header"><img src="./images/arrow.png" alt="back-to-top"></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="footer__inner">
+            <small class="footer__copy">&copy;copyright2026 myatthandar</small>
+        </div>
+    </footer>
+</body>
+
+</html>
